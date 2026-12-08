@@ -1,0 +1,3 @@
+# thinkanv package index v1: name version depends size sha256 description
+hello 0.1.0 - 8824 71d396bea842d8ad625612476bde82fda3814f40b38ad45ecc283871412b926a The ThinkANV ring 3 hello program: prints one line and exits with status 42
+ink 0.1.0 - 121772 37b756834780351b026c57c916188e777dc70d553cc9a7218a97899b69a64486 ink, the in-tree modal text editor
