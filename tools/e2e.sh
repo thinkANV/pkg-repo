@@ -72,7 +72,7 @@ while True:
         if time.time() > deadline: raise
         time.sleep(0.1)
 NAMES = {' ': 'spc', '\n': 'ret', '/': 'slash', '.': 'dot', '-': 'minus',
-         ':': 'shift-semicolon', '_': 'shift-minus'}
+         ':': 'shift-semicolon', '_': 'shift-minus', '>': 'shift-dot'}
 for ch in sys.argv[2]:
     sock.sendall(f"sendkey {NAMES.get(ch, ch)}\n".encode())
     time.sleep(0.04)
@@ -90,6 +90,10 @@ send_text $'\n'
 wait_for "root@thinkanv" 1800 || { echo "FAIL: no shell" >&2; serial_text | tail -40 >&2; exit 1; }
 
 echo "--- install from this repository"
+# pkg's built-in default is the published repository; this run installs
+# from the checkout, so it names the local server explicitly.
+send_text $'echo repo http://10.0.2.2:8123 > /etc/pkg.conf\n'
+sleep 1
 send_text $'/bin/dhcp\n'
 wait_for "dhcp: 10.0.2.15" 500 || { echo "FAIL: no lease" >&2; serial_text | tail -30 >&2; exit 1; }
 send_text $'/bin/pkg update\n'

@@ -35,8 +35,9 @@ safe outcome but a confusing one.
 
 ## Locally, for tests
 
-The default repository URL is `http://10.0.2.2:8123`, the host loopback as
-QEMU's user-mode network exposes it:
+The tests never use the built-in default (the Pages URL above). They write
+`repo http://10.0.2.2:8123` to `/etc/pkg.conf`, the host loopback as QEMU's
+user-mode network exposes it:
 
 ```
 python3 -m http.server 8123 --bind 127.0.0.1 --directory pkg-repo

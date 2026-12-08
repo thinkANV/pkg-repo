@@ -36,9 +36,11 @@ pkg install ink
 
 The URL has no trailing slash: `pkg` appends `/index` and `/<name>-<version>.apv`.
 
-`/etc/pkg.conf` takes one `repo <url>` line; without it `pkg` uses
-`http://10.0.2.2:8123`, which is the host loopback as QEMU's user-mode network
-exposes it. That is what `make check-pkg` uses, and it means a local
+`/etc/pkg.conf` takes one `repo <url>` line. Without it `pkg` uses the published
+repository above, so a machine with a route and a CA bundle installs from
+GitHub Pages with no configuration at all. The QEMU suites do not rely on that
+default: they write `repo http://10.0.2.2:8123` to `/etc/pkg.conf`, the host
+loopback as QEMU's user-mode network exposes it, so a local
 `python3 -m http.server 8123 --directory pkg-repo` is a working repository.
 
 `pkg update` fetches `<repo>/index` into `/var/lib/pkg/index`, `pkg install`
